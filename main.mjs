@@ -1,1 +1,3 @@
-import{readFileSync as r,writeFileSync as w,readdirSync as d}from'fs';for(let f of d('/input'))if(f.endsWith('.in')){let[a,...s]=r('/input/'+f,'utf8').trim().split('\n');w('/output/'+f.slice(0,-3)+'.out',s.slice(0,+a).map(x=>x.replace(/(.)\1*/g,(m,c)=>m.length+c)).join('\n'))}
+import{readdirSync as R,readFileSync as F,writeFileSync as W}from'fs'
+let e=process.env,I=e.MAKEFUN_INPUT_DIR||'/input',O=e.MAKEFUN_OUTPUT_DIR||'/output'
+for(let n of R(I))if(n.endsWith('.in')){let l=F(I+'/'+n,'utf8').trim().split('\n');W(O+'/'+n.slice(0,-3)+'.out',l.slice(1,+l[0]+1).map(s=>s.replace(/(.)\1*/g,(m,c)=>m.length+c)).join('\n')+'\n')}
